@@ -6,7 +6,9 @@ from CAS.exceptions import BadMethodError
 
 
 class Var(CoreVarBase):
-    def __init__(self, symbol):
+    def __init__(self, symbol: str):
+        if not isinstance(symbol, str):
+            raise TypeError("Symbol must be a string")
         self.sym = symbol
 
     @cached_property
