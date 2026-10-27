@@ -247,7 +247,7 @@ def _sum_no_vars(decomps: list[Counter]):
         term = _simplify_term(coeff_simplify, expr)
         output.append(term)
     if len(output) == 0:
-        return 0
+        return zero
     if len(output) == 1:
         return output[0]
     return Sum(output)
@@ -273,7 +273,7 @@ def _sum_with_vars(decomps: list[Counter]):
         term = _simplify_term(coeff_simplify, expr)
         output.append(term)
     if len(output) == 0:
-        return 0
+        return zero
     if len(output) == 1:
         return output[0]
     return Sum(output)
