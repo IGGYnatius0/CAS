@@ -1,5 +1,6 @@
 __all__ = ['BadMethodError', 'BadFunctionError',
-           'MissingVarError', 'MissingConstError']
+           'MissingVarError', 'MissingConstError',
+           'TokenError']
 
 
 class CASError(Exception):
@@ -27,4 +28,12 @@ class MissingVarError(MissingExprError):
 
 
 class MissingConstError(MissingExprError):
+    pass
+
+
+class ParseError(CASError):
+    pass
+
+
+class TokenError(CASError):
     pass
