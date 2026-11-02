@@ -134,7 +134,7 @@ def _(sum):
     else:
         return _sum_with_vars(decomps)
 
-
+# TODO 2/-5 vs 2*(-5^-1) returns different results!
 @simplify.register(Prod)
 def _(prod):
     if len(prod.factors) == 1:
