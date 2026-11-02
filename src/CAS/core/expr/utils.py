@@ -14,7 +14,7 @@ def decomp2prod(decomp: Counter | dict):
 
 def make_num(num):
     if not hasattr(num, 'as_integer_ratio'):
-        raise ValueError(f"Input of type '{type(num)}' cannot be converted to Num")
+        raise TypeError(f"Input of type '{type(num)}' cannot be converted to Num")
     ratio = Decimal(str(num)).as_integer_ratio()
     if ratio[1] == 1:
         return EXPRS.num(int(num))
@@ -24,7 +24,7 @@ def make_num(num):
 def make_expr(expr):
     try:
         return make_num(expr)
-    except ValueError:
+    except TypeError:
         if isinstance(expr, CoreExprBase):
             return expr
         raise TypeError("Input expression must inherit from CoreExprBase")
