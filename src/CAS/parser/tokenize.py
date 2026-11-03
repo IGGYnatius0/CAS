@@ -6,7 +6,7 @@ from CAS.exceptions import TokenError
 __all__ = ['Token', 'tokenize', 'clean_tokens', 'number', 'alpha', 'operator', 'bracket']
 
 
-# TODO underscores, decimal numbers
+# TODO underscores
 
 
 class Token(NamedTuple):
@@ -53,8 +53,12 @@ def clean_tokens(tokens: list[Token]) -> list[Token]:
     new_tokens = [tokens[0]]
     prev_token = tokens[0]
     for curr_token in tokens[1:]:
-        if prev_token.type in (number, alpha) and curr_token.type == alpha:
-            # (Consecutive alphabets) or (number followed by alphabet)
+        if (
+                prev_token.type in (number, alpha) and curr_token.type == alpha or
+                prev_token.sym == ')' and curr_token.sym == '(' or
+                prev_token.sym == ')' and curr_token.type in (number, alpha) or
+                prev_token.type in (number, alpha) and curr_token.sym == '('
+        ):
             new_tokens.append(Token('*', char_type('*')))
         if prev_token.type == alpha and curr_token.type == number:
             # Alphabet followed by number
