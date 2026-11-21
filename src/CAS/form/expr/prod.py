@@ -3,6 +3,7 @@ from functools import cached_property
 from .registry import FORMS
 from .base import FormProdBase
 from .utils import make_form
+
 from CAS.core import zero, one, Prod
 
 
@@ -18,6 +19,7 @@ class FormProd(FormProdBase):
             if self.isconst:
                 return FORMS.SingleConstraint(self, expr, var_map.copy())
             if expr == 0:
+                # TODO logic is wrong here?
                 # If expr is zero, still can be matched if any of the factors match with zero
                 # since a zero in FormProd will make the whole thing zero
                 consts = [f for f in self.factors if f.isconst]

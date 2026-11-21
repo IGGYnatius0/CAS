@@ -8,7 +8,7 @@ from CAS.exceptions import BadMethodError
 
 
 class FormVar(FormVarBase):
-    def __init__(self, sym):
+    def __init__(self, sym: str):
         self.sym = sym
 
     def match(self, expr, var_map):

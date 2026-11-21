@@ -8,7 +8,12 @@ from CAS.exceptions import BadMethodError
 
 
 class FormWild(FormWildBase):
-    def __init__(self, sym, whitelist=(), blacklist=(), types=(CoreExprBase,)):
+    def __init__(
+            self, sym: int,
+            whitelist: tuple[CoreExprBase] = (),
+            blacklist: tuple[CoreExprBase] = (),
+            types: tuple[CoreExprBase] = ()
+    ):
         self.sym = sym
         self.whitelist = tuple(whitelist)
         self.blacklist = tuple(blacklist)
@@ -23,7 +28,7 @@ class FormWild(FormWildBase):
             return False
         if expr in self.blacklist:
             return False
-        if not isinstance(expr, self.types):
+        if not isinstance(expr, self.types) and self.types:
             return False
         var_map[self] = expr
         return FORMS.SingleConstraint(self, expr, var_map)

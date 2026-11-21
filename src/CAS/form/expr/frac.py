@@ -3,6 +3,7 @@ from functools import cached_property
 from .registry import FORMS
 from .base import FormFracBase
 from .utils import make_form
+
 from CAS.core import zero, one, Frac
 
 

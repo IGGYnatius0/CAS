@@ -3,6 +3,7 @@ from functools import cached_property
 from .registry import FORMS
 from .base import FormSumBase
 from .utils import make_form
+
 from CAS.core import zero, Sum
 
 
@@ -19,6 +20,8 @@ class FormSum(FormSumBase):
                 return FORMS.SingleConstraint(self, expr, var_map.copy())
             if expr == 0:
                 # FormSum can match zero if all terms can match zero
+                # Technically FormSum can match zero in more cases but I will not implement that
+                # It is up to the user (me) to write forms in such a way that this does not happen
                 zeros = [zero] * len(self.terms)
                 return self.match(Sum(zeros), var_map.copy())
             return False

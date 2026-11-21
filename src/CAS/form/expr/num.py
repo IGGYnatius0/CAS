@@ -8,7 +8,7 @@ from CAS.exceptions import BadMethodError
 
 
 class FormNum(FormNumBase):
-    def __init__(self, value):
+    def __init__(self, value: int):
         if not isinstance(value, int):
             raise TypeError("FormNum can only be initialized with int")
         self.value = value
