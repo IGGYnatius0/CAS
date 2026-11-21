@@ -1,3 +1,3 @@
 from .interval import *
 
-__all__ = ['Interval', 'MultiInterval', 'REALS', 'from_str']
+__all__ = ['BaseInterval', 'Interval', 'MultiInterval', 'REALS', 'from_str']
