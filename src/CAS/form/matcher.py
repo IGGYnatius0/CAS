@@ -1,11 +1,16 @@
-from collections import Counter
+from collections import Counter, namedtuple
+
 from CAS.core import *
+
 from .expr import *
 from .expr.constraints import SingleConstraint
 from .ops import *
 
 
 __all__ = ['match']
+
+
+MatchResult = namedtuple('MatchResult', ['consts', 'vars'])
 
 
 def solve_constraints(constrs, n_consts, n_vars):
@@ -55,7 +60,7 @@ def solve_constraints(constrs, n_consts, n_vars):
         for j, constr in enumerate(constrs):
             if j in solved_idxs or not isinstance(constr.form, FormConst):
                 continue
-            if constr.form in const_map:
+            if constr.form in const_map and const_map[constr.form] != constr.value:
                 return False
             if form2core(constr.value) not in constr.form.domain:
                 return False
@@ -96,34 +101,5 @@ def match(form, expr):
         result = solve_constraints(constr, n_consts, n_vars)
         if result:
             const_map, var_map = result
-            return {'consts': const_map, 'vars': var_map}
+            return MatchResult(const_map, var_map)
     return False
-
-
-if __name__ == '__main__':
-    x = Var('x')
-    y = FormVar('y')
-    a = FormConst('a')
-    b = FormConst('b')
-    c = FormConst('c')
-    d = FormConst('d')
-    e = FormConst('e')
-    form = group_consts(((a*b+c)*y**3 + b*c*y**2 + c*d*y + d))
-    expr =  10*x**3   + 12*x**2  + 20*x  + 5
-    # form = (y**(a*b+c) + b*c*y + b/y).group_consts()
-    # expr = (x**-5 + 2*x + 2/x)
-    # form = y + 2
-    # expr = x + 2
-
-    # a1 = FormWild('a1')
-    # a2 = FormWild('a2')
-    # a3 = FormWild('a3')
-    # form = a1**a2 * a1**a3
-    # expr = x**2 * x**3
-
-    # form = a1 + a2
-    # expr = x**2-x
-
-    print(form)
-    print(expr)
-    print(match(form, expr))
