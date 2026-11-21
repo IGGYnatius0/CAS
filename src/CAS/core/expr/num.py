@@ -2,6 +2,7 @@ from functools import cached_property
 
 from .registry import EXPRS
 from .base import CoreNumBase
+
 from CAS.exceptions import BadMethodError
 
 
@@ -9,7 +10,7 @@ inf = float('inf')
 ninf = float('-inf')
 
 class Num(CoreNumBase):
-    def __init__(self, value):
+    def __init__(self, value: int):
         if value not in (inf, ninf) and not isinstance(value, int):
             raise TypeError("Num can only be initialized with int")
         self.value = value

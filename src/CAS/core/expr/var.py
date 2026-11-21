@@ -2,6 +2,7 @@ from functools import cached_property
 
 from .registry import EXPRS
 from .base import CoreVarBase
+
 from CAS.exceptions import BadMethodError
 
 

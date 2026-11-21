@@ -2,6 +2,7 @@ from functools import cached_property
 
 from .registry import EXPRS
 from .utils import make_expr
+
 from CAS.exceptions import BadMethodError
 
 
@@ -22,7 +23,7 @@ class Eqn:
         return self.lhs.get_vars | self.rhs.get_vars
 
     def copy(self):
-        return Eqn(self.lhs.copy, self.rhs.copy)
+        return Eqn(self.lhs.copy(), self.rhs.copy())
 
     def apply(self, func, args=(), to_iter=False):
         eqn = func(self.lhs, *args), func(self.rhs, *args)

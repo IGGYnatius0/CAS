@@ -81,9 +81,3 @@ def pfactor(n):
     if n < 0:
         return (_pfactor(-n) + Counter({-1: 1})).copy()
     return _pfactor(n).copy()
-
-
-if __name__ == '__main__':
-    # print(pfactor(Decimal(-1350851717672992095)))
-    f= pfactor(24)
-    print(f)
