@@ -26,7 +26,7 @@ class SolveRule:
             return None
         solns = []
         for formula in self.formula:
-            soln_core = simplify(form2core(formula, const_map=result['consts']))
+            soln_core = simplify(form2core(formula, const_map=result.consts))
             solns.append(soln_core)
         return solns
 

@@ -4,6 +4,8 @@ from .polynomial import solve as poly_solve
 from .rational import solve as rational_solve
 from .algebraic import solve as alg_solve
 
+from CAS.parser import parse
+
 
 solvers = (
     zero_solve,
@@ -23,6 +25,10 @@ def solve(expr): # TODO use SolveGroup?
 
 
 if __name__ == '__main__':
-    x = Var('x')
-    expr = (x+1)**Frac(1,3) + (x-1)**Frac(1,3) - x**Frac(1,3)
-    print(solve(expr))
+    expr = parse('((x-4)^2(x+2))/(x-4)')
+    print(expr)
+    solns = solve(expr)
+    for soln in solns:
+        print(soln)
+        print(evaluate(soln))
+        print()
