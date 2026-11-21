@@ -115,6 +115,8 @@ def parse_rpn(tokens: list[Token]):
             y = stack.pop()
             expr = _op2expr(token, y, x)
             stack.append(expr)
+    if expr is None:
+        return stack[0]
     return expr
 
 
@@ -124,10 +126,3 @@ def parse(s: str):
     rpn = shunting_yard(tokens)
     expr = parse_rpn(rpn)
     return expr
-
-
-if __name__ == '__main__':
-    tokens = clean_tokens(tokenize('2x^2+3x+6'))
-    rpn = shunting_yard(tokens)
-    expr = parse_rpn(rpn)
-    print(expr)

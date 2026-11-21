@@ -21,7 +21,7 @@ bracket = 4
 
 
 def char_type(char: str) -> int:
-    if char.isdecimal() or char == '.': return number
+    if char.isdecimal() or char in ('.', '-'): return number
     if char.isalpha(): return alpha
     if char in ('+', '-', '*', '/', '^'): return operator
     if char in ('(', ')', '[', ']', '{', '}'): return bracket
@@ -29,6 +29,7 @@ def char_type(char: str) -> int:
 
 
 def tokenize(s: str) -> list[Token]:
+    s = s.strip()
     tokens = []
     curr_token = s[0]
     curr_type = char_type(s[0])
@@ -69,9 +70,3 @@ def clean_tokens(tokens: list[Token]) -> list[Token]:
         new_tokens.append(curr_token)
         prev_token = curr_token
     return new_tokens
-
-
-if __name__ == '__main__':
-    tokens = tokenize('1.5.')
-    print(tokens)
-    print(clean_tokens(tokens))
