@@ -2,9 +2,10 @@ from itertools import pairwise
 from functools import wraps
 
 from CAS.core import *
+from CAS.parser import parse
 
 
-__all__ = ['Interval', 'MultiInterval', 'REALS', 'from_str']
+__all__ = ['BaseInterval', 'Interval', 'MultiInterval', 'REALS', 'from_str']
 
 
 class BaseInterval:
@@ -47,8 +48,10 @@ def from_str(s):
     if ',' not in s or s.count(',') != 1:
         raise ValueError("Invalid interval string")
     bounds = s[1:-1].split(',')
-    lower = Num(bounds[0].strip())
-    upper = Num(bounds[1].strip())
+    lower = parse(bounds[0])
+    upper = parse(bounds[1])
+    if not lower.isnum or not upper.isnum:
+        raise ValueError("Interval bounds must be number")
     lo_inc = s[0] == '['
     up_inc = s[-1] == ']'
     return Interval(lower, upper, lo_inc, up_inc)
@@ -76,10 +79,10 @@ class Interval(BaseInterval):
         # lower and upper being inf will override lo_inc and up_inc
         self.lower = ninf if lower is None else lower
         self.upper = inf if upper is None else upper
-        if self.lower > self.upper:
+        if evaluate(self.lower) > evaluate(self.upper):
             raise ValueError('Lower bound cannot be greater than upper bound')
-        self.lo_inc = False if self.lower == ninf else lo_inc
-        self.up_inc = False if self.upper == inf else up_inc
+        self.lo_inc = False if evaluate(self.lower) == ninf else lo_inc
+        self.up_inc = False if evaluate(self.upper) == inf else up_inc
 
     @_interval_typecheck
     def __and__(self, other):
@@ -87,29 +90,30 @@ class Interval(BaseInterval):
             return other & self
         if cmp_upper(self, other) != 1:
             return other
-        if other.lower < self.upper or \
-            (other.lower == self.upper and other.lo_inc == self.up_inc == True):
+        if evaluate(other.lower) < evaluate(self.upper) or \
+            (evaluate(other.lower) == evaluate(self.upper) and
+             other.lo_inc == self.up_inc == True):
             return Interval(other.lower, self.upper, other.lo_inc, self.up_inc)
         return None # empty interval
-        
+
     @_interval_typecheck
     def __or__(self, other):
         if cmp_lower(self, other) == -1:
             return other | self
         if cmp_upper(self, other) != 1:
             return self
-        if other.lower < self.upper or \
-            (other.lower == self.upper and \
+        if evaluate(other.lower) < evaluate(self.upper) or \
+            (evaluate(other.lower) == evaluate(self.upper) and \
              not (other.lo_inc == self.up_inc == False)):
             return Interval(self.lower, other.upper, self.lo_inc, other.up_inc)
         return MultiInterval((self, other))
 
     def __invert__(self):
-        if self.lower == ninf and self.upper == inf:
+        if evaluate(self.lower) == ninf and evaluate(self.upper) == inf:
             return None # empty interval
-        if self.lower == ninf and self.upper != inf:
+        if evaluate(self.lower) == ninf and evaluate(self.upper) != inf:
             return Interval(self.upper, inf, not self.up_inc, False)
-        if self.lower != ninf and self.upper == inf:
+        if evaluate(self.lower) != ninf and evaluate(self.upper) == inf:
             return Interval(ninf, self.lower, False, not self.lo_inc)
         return MultiInterval((Interval(ninf, self.lower, False, not self.lo_inc),
                               Interval(self.upper, inf, not self.up_inc, False)))
@@ -171,7 +175,7 @@ def _multiinterval_typecheck(func):
 class MultiInterval(BaseInterval):
     def __init__(self, intervals):
         for lower, upper in pairwise(intervals):
-            if lower.upper > upper.lower:
+            if evaluate(lower.upper) > evaluate(upper.lower):
                 raise ValueError('Intervals must be in order and must not overlap')
         self.intervals = tuple(intervals)
 
@@ -294,11 +298,10 @@ REALS = Interval()
 
 
 if __name__ == '__main__':
-    # s1 = from_str('(-1, 3)')
-    # s2 = from_str('[5, 10]')
-    # s3 = from_str('[2, 7)')
-    # s4 = (s1 | s2) & s3
-    # print(s4)
-    # print(~s4)
-    # print(Num(1) in s1)
-    print(REALS & ~Interval(0, 0))
+    s1 = from_str('(-1, 3.5)')
+    s2 = from_str('[5, 10]')
+    s3 = from_str('[2, 7)')
+    s4 = (s1 | s2) & s3
+    print(s4)
+    print(~s4)
+    print(Num(1) in s1)
