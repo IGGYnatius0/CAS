@@ -56,7 +56,7 @@ class Polynomial:
                 result = match(a * x ** b, term)
                 if not result:
                     return False
-                power = result['consts'][b]
+                power = result.consts[b]
                 if not (isinstance(power, Num) and power > 0):
                     return False
 
@@ -64,7 +64,7 @@ class Polynomial:
             result = match(a * x ** b, expr)
             if not result:
                 return False
-            power = result['consts'][b]
+            power = result.consts[b]
             if not (isinstance(power, Num) and power > 0):
                 return False
         return True
@@ -82,12 +82,12 @@ def poly_to_coeffs(poly):
             result = match(a * x ** b, term)
             if not result:
                 raise ValueError('Input is not a polynomial')
-            temp[result['consts'][b]] = result['consts'][a]
+            temp[result.consts[b]] = result.consts[a]
     else:
         result = match(a * x ** b, poly)
         if not result:
             raise ValueError('Input is not a polynomial')
-        temp[result['consts'][b]] = result['consts'][a]
+        temp[result.consts[b]] = result.consts[a]
     coeffs = [zero] * (max(temp.keys()).value + 1)
     for i, coeff in temp.items():
         coeffs[i.value] = coeff
@@ -155,11 +155,3 @@ def get_rational_roots(poly):
     roots = list(dict.fromkeys(roots))
     roots.extend([simplify(-root) for root in roots])
     return roots
-
-
-if __name__ == '__main__':
-    y = Var('y')
-    poly = Poly(-Frac(2,3)*y**2+y-Frac(4,5))
-    r = get_rational_roots(poly)
-    [print(i) for i in r]
-    print(len(r))
