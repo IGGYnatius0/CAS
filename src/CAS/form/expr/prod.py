@@ -18,8 +18,9 @@ class FormProd(FormProdBase):
         if expr.isnum:
             if self.isconst:
                 return FORMS.SingleConstraint(self, expr, var_map.copy())
-            if expr == 0:
-                # TODO logic is wrong here?
+            # TODO add path for expr == 1 (like expr == 0 for sum)
+            if expr == zero:
+                # TODO logic is wrong here!
                 # If expr is zero, still can be matched if any of the factors match with zero
                 # since a zero in FormProd will make the whole thing zero
                 consts = [f for f in self.factors if f.isconst]
@@ -41,7 +42,9 @@ class FormProd(FormProdBase):
         matches = FORMS.MultiConstraint(len(self.factors))
         for i, ff in enumerate(self.factors):
             for j, ef in enumerate(expr.factors):
-                matches[i, j] = ff.match(ef, var_map.copy())
+                match = ff.match(ef, var_map.copy())
+                if match:
+                    matches[i, j] = match
         if matches.check_validity():
             return matches
         return False

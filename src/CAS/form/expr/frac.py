@@ -14,7 +14,7 @@ class FormFrac(FormFracBase):
 
     def match(self, expr, var_map):
         if expr.isnum:
-            if expr == 0:
+            if expr == zero:
                 return self.numer.match(zero, var_map.copy())
             if self.isconst:
                 return self.match(Frac(expr, one), var_map.copy())

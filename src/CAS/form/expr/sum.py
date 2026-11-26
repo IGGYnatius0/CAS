@@ -18,7 +18,7 @@ class FormSum(FormSumBase):
         if expr.isnum:
             if self.isconst:
                 return FORMS.SingleConstraint(self, expr, var_map.copy())
-            if expr == 0:
+            if expr == zero:
                 # FormSum can match zero if all terms can match zero
                 # Technically FormSum can match zero in more cases but I will not implement that
                 # It is up to the user (me) to write forms in such a way that this does not happen

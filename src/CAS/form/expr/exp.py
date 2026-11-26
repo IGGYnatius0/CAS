@@ -14,15 +14,13 @@ class FormExp(FormExpBase):
 
     def match(self, expr, var_map):
         if expr.isnum:
-            if expr == 0 or expr == 1:
-                b1 = self.base.match(one, var_map.copy())
-                if expr == 1 and b1:
-                    return b1
-                b0 = self.base.match(zero, var_map.copy())
-                p0 = self.power.match(zero, var_map.copy())
-                if expr == 0 and b0 and not p0:
-                    return b0
-            if self.isconst:
+            if expr == one and (b1 := self.base.match(one, var_map.copy())):
+                return b1
+            if (expr == zero and
+                (b0 := self.base.match(zero, var_map.copy())) and
+                not self.power.match(zero, var_map.copy())):
+                return b0
+            if self.isconst and expr != one and expr != zero:
                 return FORMS.SingleConstraint(self, expr, var_map.copy())
             return False
         if not isinstance(expr, Exp):
